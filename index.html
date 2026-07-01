@@ -1,0 +1,230 @@
+   <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Результаты ВАЖНЕЙШЕГО теста</title>
+  <style>
+    :root {
+      --primary: #ff7675;
+      --primary-hover: #e84342;
+      --bg: #fdfbf7;
+      --card-bg: #ffffff;
+      --text-main: #2d3436;
+      --text-secondary: #636e72;
+      --spinner-border: rgba(255, 118, 117, 0.3);
+      --spinner-color: #ff7675;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #fdfbf7 0%, #eef2f3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    .container {
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      padding: 32px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #dfe6e9;
+      border-radius: 12px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(255, 118, 117, 0.15);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(232, 67, 66, 0.25);
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(232, 67, 66, 0.3);
+    }
+
+    button:disabled {
+      background: #dfe6e9;
+      color: #b2bec3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Спиннер */
+    .spinner {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--spinner-border);
+      border-left-color: var(--spinner-color);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 20px auto 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #processingText {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    #resultMain {
+      margin-top: 22px;
+      font-size: 19px;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s, transform 0.4s;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    #resultMain.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #resultExtra {
+      margin-top: 18px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s, transform 0.4s;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    #resultExtra.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>РЕЗУЛЬТАТЫ ОЧЕНЬ ВАЖНОГО ТЕСТА</h1>
+    <input type="text" id="nameInput" placeholder="Введи своё имя" autocomplete="off" />
+    <button onclick="startProcessing()">Получить результаты</button>
+
+    <div class="spinner" id="spinner"></div>
+    <div id="processingText"></div>
+
+    <div id="resultMain"></div>
+    <div id="resultExtra"></div>
+  </div>
+
+  <script>
+    function startProcessing() {
+      const name = document.getElementById('nameInput').value.trim();
+      const mainResult = document.getElementById('resultMain');
+      const extraResult = document.getElementById('resultExtra');
+      const spinner = document.getElementById('spinner');
+      const procText = document.getElementById('processingText');
+      const btn = document.querySelector('button');
+
+      if (!name) {
+        mainResult.innerHTML = 'Пожалуйста, введи имя!';
+        mainResult.className = 'show';
+        extraResult.className = '';
+        extraResult.innerHTML = '';
+        return;
+      }
+
+      btn.disabled = true;
+      spinner.style.display = 'block';
+      procText.style.display = 'block';
+      mainResult.className = '';
+      mainResult.innerHTML = '';
+      extraResult.className = '';
+      extraResult.innerHTML = '';
+
+      let step = 0;
+      const steps = [
+        'анализируем ответ…',
+        'советуемся с валерией…',
+        'ищем кроксы…',
+        'охае даттебае…'
+      ];
+
+      const interval = setInterval(() => {
+        step++;
+        if (step < steps.length) {
+          procText.textContent = steps[step - 1];
+        } else {
+          clearInterval(interval);
+          spinner.style.display = 'none';
+          procText.style.display = 'none';
+          btn.disabled = false;
+
+          // Основной текст (один вариант, как ты просила)
+          const mainText = `Ваша оценка за важный тест от 26.06.26 — 5 (отлично)`;
+          mainResult.innerHTML = mainText;
+          mainResult.className = 'show';
+
+          // Дополнительный текст: твой список, оформленный через <br> и тире
+          setTimeout(() => {
+            const extraText = `Теперь вы имеете полное право:<br>
+              • отправлять видео пользователю Анчоус Фараон Фараонович на платформе Тик Ток круглосуточно<br>
+              • писать пользователю Анчоус Фараон Фараонович каждый день и каждую ночь<br>
+              • кушать кукурузки вместе с пользователем Анчоус Фараон Фараонович<br>
+              • рассказывать пользователю Анчоус Фараон Фараонович, как прошёл ваш день<br>
+              • играть с пользователем Анчоус Фараон Фараонович в компьютерные игры (преимущественно в Амонг Ас)<br>
+              • стать дегустатором мишленовских блюд от пользователя Анчоус Фараон Фараонович<br><br>
+              Вам запрещается:<br>
+              • отправлять стикеры на сообщения, ответ на которые должен иметь текстовый формат<br>
+              • обманывать<br><br>
+              ПОЗДРАВЛЯЕМ С УСПЕШНОЙ СДАЧЕЙ ТЕСТА!<br>
+              Отзыв на наш сервис, Вы, Лёня, можете оставить в чате с пользователем Анчоус Фараон Фараонович.<br>
+              Чтобы получить грамоту прилежного ученика‑отличника, просим вас уточнить дату, время и место, удобные для вручения.`;
+
+            extraResult.innerHTML = extraText;
+            extraResult.className = 'show';
+          }, 400);
+        }
+      }, 800);
+    }
+  </script>
+</body>
+</html>
